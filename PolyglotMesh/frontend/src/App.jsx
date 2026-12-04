@@ -1,6 +1,219 @@
-import{useState}from'react';import{Play,Terminal,Cpu,ShieldCheck,Clock3,RotateCcw}from'lucide-react';
-const samples={javascript:`// PolyglotMesh — GraalJS\nconst a = 10;\nconst b = 20;\nconsole.log("Sum =", a + b);\nconsole.log("Runtime ready!");\na + b;`,python:`# PolyglotMesh — GraalPy\nnumbers = [10, 20, 30, 40]\ntotal = sum(numbers)\nprint("Numbers:", numbers)\nprint("Total:", total)\nprint("Average:", total / len(numbers))`};
-export default function App(){const[language,setLanguage]=useState('javascript');const[code,setCode]=useState(samples.javascript);const[result,setResult]=useState(null);const[loading,setLoading]=useState(false);
-function changeLang(l){setLanguage(l);setCode(samples[l]);setResult(null)}
-async function run(){setLoading(true);setResult(null);try{const r=await fetch('/api/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language,code})});setResult(await r.json())}catch(e){setResult({output:'',error:'Cannot connect to backend. Start Spring Boot on port 8080.',executionTimeMs:0})}finally{setLoading(false)}}
-return <div className="shell"><header><div className="brand"><div className="logo"><Cpu/></div><div><b>PolyglotMesh</b><small>RUNTIME SANDBOX</small></div></div><div className="ready"><i/> Runtime ready <span>GraalVM Polyglot</span></div></header><main><section className="hero"><small className="eyebrow">MULTI-LANGUAGE EXECUTION ENVIRONMENT</small><h1>One runtime.<br/><em>Multiple languages.</em></h1><p>Write, execute, and inspect code in a unified GraalVM-powered environment.</p><div className="pills"><span>◈ Polyglot Runtime</span><span><ShieldCheck size={14}/> Restricted Context</span><span><Clock3 size={14}/> Execution Metrics</span></div></section><section className="workspace"><div className="panel"><div className="bar"><span className="file">{language==='javascript'?'JS':'PY'} &nbsp;{language==='javascript'?'main.js':'main.py'}</span><div className="actions"><select value={language} onChange={e=>changeLang(e.target.value)}><option value="javascript">JavaScript (GraalJS)</option><option value="python">Python (GraalPy)</option></select><button className="run" onClick={run} disabled={loading}><Play size={14} fill="currentColor"/>{loading?'Running…':'Run Code'}</button></div></div><div className="editor"><div className="nums">{code.split('\n').map((_,i)=><span key={i}>{i+1}</span>)}</div><textarea value={code} onChange={e=>setCode(e.target.value)} spellCheck="false" aria-label="Code editor"/></div><div className="foot"><span>UTF-8</span><span>{language} · {code.split('\n').length} lines</span></div></div><div className="panel"><div className="bar"><span className="outtitle"><Terminal size={16}/>Console Output</span><button className="clear" onClick={()=>setResult(null)}><RotateCcw size={13}/> Clear</button></div><div className="console">{!result?<div className="empty"><Terminal size={25}/><b>Ready to execute</b><p>Run your code to see output here.</p><span>›</span></div>:<>{result.output&&<pre>{result.output}</pre>}{result.error&&<pre className="error">{result.error}</pre>}{!result.output&&!result.error&&<p>Program finished with no output.</p>}</>}</div>{result&&<div className="exec"><span className={result.error?'fail':'pass'}>{result.error?'● Execution failed':'● Execution successful'}</span><span><Clock3 size={13}/> {result.executionTimeMs} ms</span></div>}</div></section><aside><ShieldCheck size={16}/><span>Demo restrictions disable host access, filesystem I/O, native access, threads, and environment variables. Not a hardened production sandbox.</span></aside><footer>POLYGLOTMESH · Spring Boot + GraalVM Polyglot</footer></main></div>}
+
+import { useState } from 'react';
+import { Play, Terminal, Cpu, ShieldCheck, Clock3, RotateCcw } from 'lucide-react';
+
+const samples = {
+    javascript: `// PolyglotMesh — GraalJS
+const a = 10;
+const b = 20;
+console.log("Sum =", a + b);
+console.log("Runtime ready!");
+a + b;`,
+    python: `# PolyglotMesh — GraalPy
+numbers = [10, 20, 30, 40]
+total = sum(numbers)
+print("Numbers:", numbers)
+print("Total:", total)
+print("Average:", total / len(numbers))`
+};
+
+export default function App() {
+    const [language, setLanguage] = useState('javascript');
+    const [code, setCode] = useState(samples.javascript);
+    const [result, setResult] = useState(null);
+    const [loading, setLoading] = useState(false);
+
+    function changeLang(l) {
+        setLanguage(l);
+        setCode(samples[l]);
+        setResult(null);
+    }
+
+    async function run() {
+        setLoading(true);
+        setResult(null);
+
+        try {
+            const r = await fetch('/api/execute', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ language, code })
+            });
+
+            setResult(await r.json());
+        } catch (e) {
+            setResult({
+                output: '',
+                error: 'Cannot connect to backend. Start Spring Boot on port 8080.',
+                executionTimeMs: 0
+            });
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <div className="shell">
+            <header>
+                <div className="brand">
+                    <div className="logo">
+                        <Cpu />
+                    </div>
+                    <div>
+                        <b>PolyglotMesh</b>
+                        <small>RUNTIME SANDBOX · VERSION 1.0</small>
+                    </div>
+                </div>
+
+                <div className="ready">
+                    <i /> Runtime ready <span>GraalVM Polyglot</span>
+                </div>
+            </header>
+
+            <main>
+                <section className="hero">
+                    <small className="eyebrow">MULTI-LANGUAGE EXECUTION ENVIRONMENT</small>
+
+                    <h1>
+                        One runtime.
+                        <br />
+                        <em>Multiple languages.</em>
+                    </h1>
+
+                    <p>
+                        Write, execute, and inspect code in a unified GraalVM-powered environment.
+                    </p>
+
+                    <div className="pills">
+                        <span>◈ Polyglot Runtime</span>
+                        <span><ShieldCheck size={14} /> Restricted Context</span>
+                        <span><Clock3 size={14} /> Execution Metrics</span>
+                    </div>
+                </section>
+
+                <section className="workspace">
+                    <div className="panel">
+                        <div className="bar">
+                            <span className="file">
+                                {language === 'javascript' ? 'JS' : 'PY'} &nbsp;
+                                {language === 'javascript' ? 'main.js' : 'main.py'}
+                            </span>
+
+                            <div className="actions">
+                                <select
+                                    value={language}
+                                    onChange={e => changeLang(e.target.value)}
+                                >
+                                    <option value="javascript">JavaScript (GraalJS)</option>
+                                    <option value="python">Python (GraalPy)</option>
+                                </select>
+
+                                <button className="run" onClick={run} disabled={loading}>
+                                    <Play size={14} fill="currentColor" />
+                                    {loading ? 'Running…' : 'Run Code'}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="editor">
+                            <div className="nums">
+                                {code.split('\n').map((_, i) => (
+                                    <span key={i}>{i + 1}</span>
+                                ))}
+                            </div>
+
+                            <textarea
+                                value={code}
+                                onChange={e => setCode(e.target.value)}
+                                spellCheck="false"
+                                aria-label="Code editor"
+                            />
+                        </div>
+
+                        <div className="foot">
+                            <span>UTF-8</span>
+                            <span>{language} · {code.split('\n').length} lines</span>
+                        </div>
+                    </div>
+
+                    <div className="panel">
+                        <div className="bar">
+                            <span className="outtitle">
+                                <Terminal size={16} />
+                                Console Output
+                            </span>
+
+                            <button
+                                className="clear"
+                                onClick={() => setResult(null)}
+                            >
+                                <RotateCcw size={13} />
+                                Clear
+                            </button>
+                        </div>
+
+                        <div className="console">
+                            {!result ? (
+                                <div className="empty">
+                                    <Terminal size={25} />
+                                    <b>Ready to execute</b>
+                                    <p>Run your code to see output here.</p>
+                                    <span>›</span>
+                                </div>
+                            ) : (
+                                <>
+                                    {result.output && (
+                                        <pre>
+                                            {result.output}
+                                        </pre>
+                                    )}
+
+                                    {result.error && (
+                                        <pre className="error">
+                                            {result.error}
+                                        </pre>
+                                    )}
+
+                                    {!result.output && !result.error && (
+                                        <p>
+                                            Program finished with no output.
+                                        </p>
+                                    )}
+                                </>
+                            )}
+                        </div>
+
+                        {result && (
+                            <div className="exec">
+                                <span className={result.error ? 'fail' : 'pass'}>
+                                    {result.error
+                                        ? '● Execution failed'
+                                        : '● Execution successful'}
+                                </span>
+
+                                <span>
+                                    <Clock3 size={13} />
+                                    {result.executionTimeMs}
+                                    ms
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                </section>
+
+                <aside>
+                    <ShieldCheck size={16} />
+                    <span>
+                        Demo restrictions disable host access, filesystem I/O,
+                        native access, threads, and environment variables.
+                        Not a hardened production sandbox.
+                    </span>
+                </aside>
+
+                <footer>
+                    POLYGLOTMESH · Spring Boot + GraalVM Polyglot
+                </footer>
+            </main>
+        </div>
+    );
+}
