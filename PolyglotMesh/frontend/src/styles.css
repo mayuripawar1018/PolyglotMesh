@@ -189,8 +189,17 @@ select {
     cursor: pointer;
 }
 
-.run:disabled {
-    opacity: .6;
+.run {
+    transition: all 0.3s ease;
+}
+
+.run:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(113, 101, 250, 0.3);
+}
+
+.run:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 .editor {
@@ -391,4 +400,5 @@ footer {
     .run {
         padding: 8px;
     }
+    
 }

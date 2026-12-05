@@ -210,9 +210,11 @@ export default function App() {
                     </span>
                 </aside>
 
-                <footer>
-                    POLYGLOTMESH · Spring Boot + GraalVM Polyglot
-                </footer>
+            <footer>
+               POLYGLOTMESH · Spring Boot + GraalVM Polyglot
+              <br />
+            © 2026 PolyglotMesh. All Rights Reserved.
+    </footer>
             </main>
         </div>
     );
