@@ -37,7 +37,16 @@ public class ExecutionController {
     }
 
     @PostMapping("/execute")
-    public ExecuteResponse execute(@RequestBody ExecuteRequest request) {
-        return service.execute(request);
+public ExecuteResponse execute(
+        @RequestBody(required = false) ExecuteRequest request) {
+
+    if (request == null) {
+        throw new org.springframework.web.server.ResponseStatusException(
+            org.springframework.http.HttpStatus.BAD_REQUEST,
+            "Execution request cannot be empty"
+        );
     }
+
+    return service.execute(request);
+}
 }
