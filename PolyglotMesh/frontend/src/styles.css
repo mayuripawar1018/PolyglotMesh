@@ -400,5 +400,16 @@ footer {
     .run {
         padding: 8px;
     }
-    
+}
+.editor textarea::placeholder {
+    color: #52637a;
+    opacity: 1;
+}
+
+.empty {
+    text-align: center;
+}
+
+.empty p {
+    line-height: 1.6;
 }
