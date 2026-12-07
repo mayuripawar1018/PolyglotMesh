@@ -123,10 +123,11 @@ export default function App() {
                             </div>
 
                             <textarea
-                                value={code}
-                                onChange={e => setCode(e.target.value)}
-                                spellCheck="false"
-                                aria-label="Code editor"
+                              value={code}
+                              onChange={e => setCode(e.target.value)}
+                              spellCheck="false"
+                              aria-label="Code editor"
+                              placeholder="Write your code here..."
                             />
                         </div>
 
@@ -157,7 +158,7 @@ export default function App() {
                                 <div className="empty">
                                     <Terminal size={25} />
                                     <b>Ready to execute</b>
-                                    <p>Run your code to see output here.</p>
+                                    <p>No output yet. Run your code to see results here.</p>
                                     <span>›</span>
                                 </div>
                             ) : (
