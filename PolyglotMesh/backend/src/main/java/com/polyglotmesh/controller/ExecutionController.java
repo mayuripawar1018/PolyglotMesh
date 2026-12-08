@@ -28,12 +28,13 @@ public class ExecutionController {
         );
     }
 
-   @GetMapping("/languages")
+  
+@GetMapping("/languages")
 public Map<String, Object> languages() {
     return Map.of(
         "languages",
-        new String[]{"javascript", "python"},
-        "totalLanguages", 2,
+        new String[]{"javascript", "python", "java"},
+        "totalLanguages", 3,
         "message", "Supported languages retrieved successfully"
     );
 }
