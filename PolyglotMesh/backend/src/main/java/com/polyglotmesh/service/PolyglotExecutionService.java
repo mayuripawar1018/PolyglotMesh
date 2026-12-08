@@ -21,6 +21,13 @@ public class PolyglotExecutionService {
 
     private static final int MAX_CODE_CHARS = 20000;
 
+    private final JavaExecutionService javaExecutionService;
+
+public PolyglotExecutionService(
+        JavaExecutionService javaExecutionService) {
+    this.javaExecutionService = javaExecutionService;
+}
+
     public ExecuteResponse execute(ExecuteRequest request) {
 
         String language = request == null || request.language() == null
@@ -31,14 +38,50 @@ public class PolyglotExecutionService {
                 ? ""
                 : request.code();
 
-        if (!language.equals("javascript") && !language.equals("python"))
-            return new ExecuteResponse(
-                    language,
-                    "",
-                    "Unsupported language. Choose javascript or python.",
-                    0
-            );
+if (language.equals("java")) {
+    if (code.isBlank()) {
+        return new ExecuteResponse(
+            language, "", "Please enter code to execute.", 0
+        );
+    }
 
+    if (code.length() > MAX_CODE_CHARS) {
+        return new ExecuteResponse(
+            language, "", "Code is too long (limit: 20,000 characters).", 0
+        );
+    }
+
+    return javaExecutionService.execute(code);
+
+}
+     if (!language.equals("javascript")
+        && !language.equals("python")
+        && !language.equals("java")) {
+
+    return new ExecuteResponse(
+            language,
+            "",
+            "Unsupported language. Choose javascript, python or java.",
+            0
+    );
+}
+
+// Java execution
+if (language.equals("java")) {
+    return new ExecuteResponse(
+        language,
+        "",
+        "Java execution is not configured yet.",
+        0
+    );
+}
+
+// Empty code validation
+if (code.isBlank()) {
+    return new ExecuteResponse(
+        language, "", "Please enter code to execute.", 0
+    );
+}
         if (code.isBlank())
             return new ExecuteResponse(
                     language,

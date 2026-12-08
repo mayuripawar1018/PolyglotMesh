@@ -1,5 +1,6 @@
 com\polyglotmesh\controller\ExecutionController.class
 com\polyglotmesh\dto\ExecuteRequest.class
+com\polyglotmesh\service\JavaExecutionService.class
 com\polyglotmesh\service\PolyglotExecutionService.class
 com\polyglotmesh\dto\ExecuteResponse.class
 com\polyglotmesh\PolyglotMeshApplication.class

@@ -14,8 +14,20 @@ numbers = [10, 20, 30, 40]
 total = sum(numbers)
 print("Numbers:", numbers)
 print("Total:", total)
-print("Average:", total / len(numbers))`
+print("Average:", total / len(numbers))`,
+
+   java: `// PolyglotMesh — Java 17
+public class Main {
+    public static void main(String[] args) {
+        int a = 10;
+        int b = 20;
+
+        System.out.println("Sum = " + (a + b));
+        System.out.println("Runtime ready!");
+    }
+}`
 };
+
 
 export default function App() {
     const [language, setLanguage] = useState('javascript');
@@ -95,8 +107,8 @@ export default function App() {
                     <div className="panel">
                         <div className="bar">
                             <span className="file">
-                                {language === 'javascript' ? 'JS' : 'PY'} &nbsp;
-                                {language === 'javascript' ? 'main.js' : 'main.py'}
+                                {language === 'javascript'? 'JS': language === 'python'? 'PY' : 'JAVA'} &nbsp;
+                                {language === 'javascript'? 'main.js' : language === 'python' ? 'main.py': 'Main.java'}
                             </span>
 
                             <div className="actions">
@@ -106,6 +118,7 @@ export default function App() {
                                 >
                                     <option value="javascript">JavaScript (GraalJS)</option>
                                     <option value="python">Python (GraalPy)</option>
+                                    <option value="java">Java (Java 17)</option>
                                 </select>
 
                                 <button className="run" onClick={run} disabled={loading}>
