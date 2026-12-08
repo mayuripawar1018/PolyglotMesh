@@ -28,14 +28,15 @@ public class ExecutionController {
         );
     }
 
-    @GetMapping("/languages")
-    public Map<String, Object> languages() {
-        return Map.of(
-            "languages",
-            new String[]{"javascript", "python"}
-        );
-    }
-
+   @GetMapping("/languages")
+public Map<String, Object> languages() {
+    return Map.of(
+        "languages",
+        new String[]{"javascript", "python"},
+        "totalLanguages", 2,
+        "message", "Supported languages retrieved successfully"
+    );
+}
     @PostMapping("/execute")
 public ExecuteResponse execute(
         @RequestBody(required = false) ExecuteRequest request) {
