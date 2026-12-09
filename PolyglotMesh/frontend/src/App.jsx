@@ -1,6 +1,15 @@
 
-import { useState } from 'react';
-import { Play, Terminal, Cpu, ShieldCheck, Clock3, RotateCcw } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+    Play,
+    Terminal,
+    Cpu,
+    ShieldCheck,
+    Clock3,
+    RotateCcw,
+    Sun,
+    Moon
+} from 'lucide-react';
 
 const samples = {
     javascript: `// PolyglotMesh — GraalJS
@@ -9,6 +18,7 @@ const b = 20;
 console.log("Sum =", a + b);
 console.log("Runtime ready!");
 a + b;`,
+
     python: `# PolyglotMesh — GraalPy
 numbers = [10, 20, 30, 40]
 total = sum(numbers)
@@ -16,7 +26,7 @@ print("Numbers:", numbers)
 print("Total:", total)
 print("Average:", total / len(numbers))`,
 
-   java: `// PolyglotMesh — Java 17
+    java: `// PolyglotMesh — Java 17
 public class Main {
     public static void main(String[] args) {
         int a = 10;
@@ -28,12 +38,25 @@ public class Main {
 }`
 };
 
-
 export default function App() {
     const [language, setLanguage] = useState('javascript');
     const [code, setCode] = useState(samples.javascript);
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
+
+    // Load saved theme
+    const [theme, setTheme] = useState(() => {
+        return localStorage.getItem('polyglotmesh-theme') || 'dark';
+    });
+
+    // Save theme whenever it changes
+    useEffect(() => {
+        localStorage.setItem('polyglotmesh-theme', theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme(current => current === 'dark' ? 'light' : 'dark');
+    }
 
     function changeLang(l) {
         setLanguage(l);
@@ -65,26 +88,51 @@ export default function App() {
     }
 
     return (
-        <div className="shell">
+        <div className="shell" data-theme={theme}>
             <header>
                 <div className="brand">
                     <div className="logo">
                         <Cpu />
                     </div>
+
                     <div>
                         <b>PolyglotMesh</b>
                         <small>RUNTIME SANDBOX · VERSION 1.0</small>
                     </div>
                 </div>
 
-                <div className="ready">
-                    <i /> Runtime ready <span>GraalVM Polyglot</span>
+                <div className="header-right">
+                    <div className="ready">
+                        <i /> Runtime ready
+                        <span>GraalVM Polyglot</span>
+                    </div>
+
+                    <button
+                        className="theme-toggle"
+                        onClick={toggleTheme}
+                        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                    >
+                        {theme === 'dark' ? (
+                            <>
+                                <Sun size={17} />
+                                <span>Light Mode</span>
+                            </>
+                        ) : (
+                            <>
+                                <Moon size={17} />
+                                <span>Dark Mode</span>
+                            </>
+                        )}
+                    </button>
                 </div>
             </header>
 
             <main>
                 <section className="hero">
-                    <small className="eyebrow">MULTI-LANGUAGE EXECUTION ENVIRONMENT</small>
+                    <small className="eyebrow">
+                        MULTI-LANGUAGE EXECUTION ENVIRONMENT
+                    </small>
 
                     <h1>
                         One runtime.
@@ -107,8 +155,9 @@ export default function App() {
                     <div className="panel">
                         <div className="bar">
                             <span className="file">
-                                {language === 'javascript'? 'JS': language === 'python'? 'PY' : 'JAVA'} &nbsp;
-                                {language === 'javascript'? 'main.js' : language === 'python' ? 'main.py': 'Main.java'}
+                                {language === 'javascript' ? 'JS' : language === 'python' ? 'PY' : 'JAVA'}
+                                &nbsp;
+                                {language === 'javascript' ? 'main.js' : language === 'python' ? 'main.py' : 'Main.java'}
                             </span>
 
                             <div className="actions">
@@ -121,7 +170,11 @@ export default function App() {
                                     <option value="java">Java (Java 17)</option>
                                 </select>
 
-                                <button className="run" onClick={run} disabled={loading}>
+                                <button
+                                    className="run"
+                                    onClick={run}
+                                    disabled={loading}
+                                >
                                     <Play size={14} fill="currentColor" />
                                     {loading ? 'Running…' : 'Run Code'}
                                 </button>
@@ -136,11 +189,11 @@ export default function App() {
                             </div>
 
                             <textarea
-                              value={code}
-                              onChange={e => setCode(e.target.value)}
-                              spellCheck="false"
-                              aria-label="Code editor"
-                              placeholder="Write your code here..."
+                                value={code}
+                                onChange={e => setCode(e.target.value)}
+                                spellCheck="false"
+                                aria-label="Code editor"
+                                placeholder="Write your code here..."
                             />
                         </div>
 
@@ -177,21 +230,15 @@ export default function App() {
                             ) : (
                                 <>
                                     {result.output && (
-                                        <pre>
-                                            {result.output}
-                                        </pre>
+                                        <pre>{result.output}</pre>
                                     )}
 
                                     {result.error && (
-                                        <pre className="error">
-                                            {result.error}
-                                        </pre>
+                                        <pre className="error">{result.error}</pre>
                                     )}
 
                                     {!result.output && !result.error && (
-                                        <p>
-                                            Program finished with no output.
-                                        </p>
+                                        <p>Program finished with no output.</p>
                                     )}
                                 </>
                             )}
@@ -207,8 +254,7 @@ export default function App() {
 
                                 <span>
                                     <Clock3 size={13} />
-                                    {result.executionTimeMs}
-                                    ms
+                                    {result.executionTimeMs} ms
                                 </span>
                             </div>
                         )}
@@ -224,11 +270,11 @@ export default function App() {
                     </span>
                 </aside>
 
-            <footer>
-               POLYGLOTMESH · Spring Boot + GraalVM Polyglot
-              <br />
-            © 2026 PolyglotMesh. All Rights Reserved.
-    </footer>
+                <footer>
+                    POLYGLOTMESH · Spring Boot + GraalVM Polyglot
+                    <br />
+                    © 2026 PolyglotMesh. All Rights Reserved.
+                </footer>
             </main>
         </div>
     );

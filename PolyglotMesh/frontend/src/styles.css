@@ -413,3 +413,237 @@ footer {
 .empty p {
     line-height: 1.6;
 }
+
+/* =====================================
+   POLYGLOTMESH THEME SWITCHER
+===================================== */
+
+.shell {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Header right side */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    border: 1px solid #34445e;
+    background: #172338;
+    color: #d4dded;
+    font-family: Manrope, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: #9184ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(113, 101, 250, 0.2);
+}
+
+/* Smooth transitions */
+
+.shell,
+.shell header,
+.shell .panel,
+.shell .bar,
+.shell .editor,
+.shell .console,
+.shell .pills span,
+.shell aside,
+.shell select,
+.shell .theme-toggle,
+.shell .foot,
+.shell .exec {
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* =====================================
+   LIGHT MODE
+===================================== */
+
+.shell[data-theme="light"] {
+    background: linear-gradient(135deg, #f5f3ff, #eef5ff 55%, #f8fbff);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.shell[data-theme="light"] header {
+    border-bottom-color: #dce3f0;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.shell[data-theme="light"] .brand b {
+    color: #172033;
+}
+
+.shell[data-theme="light"] .brand small {
+    color: #75839a;
+}
+
+.shell[data-theme="light"] .ready {
+    color: #53647c;
+}
+
+.shell[data-theme="light"] .ready span {
+    border-color: #d8dfed;
+    color: #64748b;
+}
+
+.shell[data-theme="light"] .eyebrow {
+    color: #64748b;
+}
+
+.shell[data-theme="light"] .hero p {
+    color: #64748b;
+}
+
+.shell[data-theme="light"] .pills span {
+    background: #ffffff;
+    border-color: #dce3f0;
+    color: #53647c;
+    box-shadow: 0 2px 8px rgba(50, 65, 100, 0.04);
+}
+
+.shell[data-theme="light"] .panel {
+    background: #ffffff;
+    border-color: #dce3f0;
+    box-shadow: 0 8px 25px rgba(60, 75, 110, 0.06);
+}
+
+.shell[data-theme="light"] .bar {
+    background: #f4f6fc;
+    border-bottom-color: #e0e6f0;
+}
+
+.shell[data-theme="light"] .file,
+.shell[data-theme="light"] .outtitle {
+    color: #334155;
+}
+
+.shell[data-theme="light"] select {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.shell[data-theme="light"] .editor {
+    background: #ffffff;
+}
+
+.shell[data-theme="light"] .nums {
+    color: #94a3b8;
+}
+
+.shell[data-theme="light"] .editor textarea {
+    color: #263449;
+    background: transparent;
+}
+
+.shell[data-theme="light"] .editor textarea::placeholder {
+    color: #a0aec0;
+}
+
+.shell[data-theme="light"] .foot {
+    border-top-color: #e2e8f0;
+    color: #718096;
+}
+
+.shell[data-theme="light"] .console {
+    background: #f8faff;
+    color: #168354;
+}
+
+.shell[data-theme="light"] .console .error {
+    color: #dc445d;
+}
+
+.shell[data-theme="light"] .empty {
+    color: #94a3b8;
+}
+
+.shell[data-theme="light"] .empty b {
+    color: #334155;
+}
+
+.shell[data-theme="light"] .empty p {
+    color: #7b879a;
+}
+
+.shell[data-theme="light"] .empty span {
+    color: #7665e8;
+}
+
+.shell[data-theme="light"] .clear {
+    color: #64748b;
+}
+
+.shell[data-theme="light"] .clear:hover {
+    color: #6557e8;
+}
+
+.shell[data-theme="light"] .exec {
+    border-top-color: #e2e8f0;
+    color: #64748b;
+}
+
+.shell[data-theme="light"] aside {
+    background: #f0efff;
+    border-color: #dedafa;
+    color: #53617b;
+}
+
+.shell[data-theme="light"] aside svg {
+    color: #7665e8;
+}
+
+.shell[data-theme="light"] footer {
+    color: #8793a8;
+}
+
+/* Light mode toggle button */
+
+.shell[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #5d50d6;
+    border-color: #d8d4fa;
+}
+
+.shell[data-theme="light"] .theme-toggle:hover {
+    background: #f1efff;
+}
+
+/* Mobile theme button */
+
+@media (max-width: 600px) {
+    .header-right {
+        gap: 7px;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .theme-toggle svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .ready {
+        font-size: 10px;
+    }
+}
