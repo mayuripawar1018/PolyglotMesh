@@ -44,6 +44,12 @@ export default function App() {
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
 
+    const supportedLanguages = [
+    { id: 'javascript', name: 'JavaScript', runtime: 'GraalJS' },
+    { id: 'python', name: 'Python', runtime: 'GraalPy' },
+    { id: 'java', name: 'Java', runtime: 'Java 17' }
+];
+
     // Load saved theme
     const [theme, setTheme] = useState(() => {
         return localStorage.getItem('polyglotmesh-theme') || 'dark';
@@ -159,6 +165,18 @@ export default function App() {
                                 &nbsp;
                                 {language === 'javascript' ? 'main.js' : language === 'python' ? 'main.py' : 'Main.java'}
                             </span>
+
+                            <div className="language-info">
+    <span className="language-count">
+        {supportedLanguages.length} Languages Available
+    </span>
+
+    <span className="selected-language">
+        Selected: {
+            supportedLanguages.find(lang => lang.id === language)?.name
+        }
+    </span>
+</div>
 
                             <div className="actions">
                                 <select

@@ -647,3 +647,54 @@ footer {
         font-size: 10px;
     }
 }
+
+/* =====================================
+   SUPPORTED LANGUAGES INFO
+===================================== */
+
+.language-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    margin-right: 8px;
+    min-width: 105px;
+}
+
+.language-count {
+    font-size: 11px;
+    font-weight: 800;
+    color: #a49bff;
+}
+
+.selected-language {
+    font-size: 10px;
+    color: #8d9db3;
+}
+
+/* Light Theme */
+
+.shell[data-theme="light"] .language-count {
+    color: #6557d9;
+}
+
+.shell[data-theme="light"] .selected-language {
+    color: #64748b;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .language-info {
+        min-width: auto;
+        margin-right: 3px;
+    }
+
+    .language-count {
+        font-size: 9px;
+    }
+
+    .selected-language {
+        font-size: 8px;
+    }
+}
