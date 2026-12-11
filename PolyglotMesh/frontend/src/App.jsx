@@ -44,6 +44,9 @@ export default function App() {
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
 
+// Execution Analytics
+const [executions, setExecutions] = useState([]);
+
     const supportedLanguages = [
     { id: 'javascript', name: 'JavaScript', runtime: 'GraalJS' },
     { id: 'python', name: 'Python', runtime: 'GraalPy' },
@@ -60,6 +63,29 @@ export default function App() {
         localStorage.setItem('polyglotmesh-theme', theme);
     }, [theme]);
 
+// Calculate Execution Analytics
+const totalExecutions = executions.length;
+
+const successfulExecutions = executions.filter(
+    item => item.success
+).length;
+
+const failedExecutions = executions.filter(
+    item => !item.success
+).length;
+
+const javascriptCount = executions.filter(
+    item => item.language === 'javascript'
+).length;
+
+const pythonCount = executions.filter(
+    item => item.language === 'python'
+).length;
+
+const javaCount = executions.filter(
+    item => item.language === 'java'
+).length;
+
     function toggleTheme() {
         setTheme(current => current === 'dark' ? 'light' : 'dark');
     }
@@ -70,28 +96,57 @@ export default function App() {
         setResult(null);
     }
 
-    async function run() {
-        setLoading(true);
-        setResult(null);
+   
+async function run() {
+    setLoading(true);
+    setResult(null);
 
-        try {
-            const r = await fetch('/api/execute', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ language, code })
-            });
+    try {
+        const r = await fetch('/api/execute', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ language, code })
+        });
 
-            setResult(await r.json());
-        } catch (e) {
-            setResult({
-                output: '',
-                error: 'Cannot connect to backend. Start Spring Boot on port 8080.',
-                executionTimeMs: 0
-            });
-        } finally {
-            setLoading(false);
-        }
+        const data = await r.json();
+
+        setResult(data);
+
+        // Save execution details only once
+        setExecutions(previous => [
+            {
+                id: Date.now(),
+                language: language,
+                success: !data.error,
+                executionTimeMs: data.executionTimeMs ?? 0,
+                time: new Date().toLocaleTimeString()
+            },
+            ...previous
+        ].slice(0, 10));
+
+    } catch (e) {
+        setResult({
+            output: '',
+            error: 'Cannot connect to backend. Start Spring Boot on port 8080.',
+            executionTimeMs: 0
+        });
+
+        setExecutions(previous => [
+            {
+                id: Date.now(),
+                language: language,
+                success: false,
+                executionTimeMs: 0,
+                time: new Date().toLocaleTimeString()
+            },
+            ...previous
+        ].slice(0, 10));
+
+    } finally {
+        setLoading(false);
     }
+}
+
 
     return (
         <div className="shell" data-theme={theme}>
@@ -278,6 +333,94 @@ export default function App() {
                         )}
                     </div>
                 </section>
+
+{/* Execution Analytics Dashboard */}
+<section className="analytics">
+
+    <div className="analytics-heading">
+        <div>
+            <small>PROJECT INSIGHTS</small>
+            <h2>Execution Analytics</h2>
+            <p>Monitor your code execution activity.</p>
+        </div>
+    </div>
+
+    {/* Statistics Cards */}
+    <div className="analytics-cards">
+
+        <div className="analytics-card">
+            <span>Total Executions</span>
+            <h2>{totalExecutions}</h2>
+            <small>All execution attempts</small>
+        </div>
+
+        <div className="analytics-card success-card">
+            <span>Successful</span>
+            <h2>{successfulExecutions}</h2>
+            <small>Completed successfully</small>
+        </div>
+
+        <div className="analytics-card failed-card">
+            <span>Failed</span>
+            <h2>{failedExecutions}</h2>
+            <small>Execution errors</small>
+        </div>
+
+    </div>
+
+    {/* Language Usage */}
+    <div className="language-analytics">
+        <h3>Language Usage</h3>
+
+        <div className="language-stat">
+            <span>JavaScript</span>
+            <b>{javascriptCount}</b>
+        </div>
+
+        <div className="language-stat">
+            <span>Python</span>
+            <b>{pythonCount}</b>
+        </div>
+
+        <div className="language-stat">
+            <span>Java</span>
+            <b>{javaCount}</b>
+        </div>
+    </div>
+
+    {/* Recent Execution History */}
+    <div className="recent-analytics">
+        <h3>Recent Executions</h3>
+
+        {executions.length === 0 ? (
+            <p>No execution history available yet.</p>
+        ) : (
+            executions.map(item => (
+                <div className="history-item" key={item.id}>
+
+                    <div>
+                        <b>
+                            {item.language.toUpperCase()}
+                        </b>
+
+                        <small>{item.time}</small>
+                    </div>
+
+                    <span className={
+                        item.success ? 'pass' : 'fail'
+                    }>
+                        {item.success ? 'Successful' : 'Failed'}
+                    </span>
+
+                    <span>{item.executionTimeMs} ms</span>
+
+                </div>
+            ))
+        )}
+    </div>
+
+</section>
+
 
                 <aside>
                     <ShieldCheck size={16} />
