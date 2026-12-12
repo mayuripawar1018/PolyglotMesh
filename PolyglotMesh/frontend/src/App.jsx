@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from 'react';
+
 import {
     Play,
     Terminal,
@@ -8,7 +9,8 @@ import {
     Clock3,
     RotateCcw,
     Sun,
-    Moon
+    Moon,
+    Download
 } from 'lucide-react';
 
 const samples = {
@@ -146,6 +148,47 @@ async function run() {
         setLoading(false);
     }
 }
+
+
+function exportExecutions() {
+    if (executions.length === 0) {
+        alert('No execution history available!');
+        return;
+    }
+
+    const headers = [
+        'Language',
+        'Status',
+        'Execution Time (ms)',
+        'Time'
+    ];
+
+    const rows = executions.map(item => [
+        item.language,
+        item.success ? 'Successful' : 'Failed',
+        item.executionTimeMs,
+        item.time
+    ]);
+
+    const csvContent = [
+        headers,
+        ...rows
+    ].map(row => row.join(',')).join('\n');
+
+    const blob = new Blob([csvContent], {
+        type: 'text/csv;charset=utf-8;'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'polyglotmesh-execution-history.csv';
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
 
 
     return (
@@ -390,7 +433,14 @@ async function run() {
 
     {/* Recent Execution History */}
     <div className="recent-analytics">
-        <h3>Recent Executions</h3>
+       <div className="recent-heading">
+    <h3>Recent Executions</h3>
+
+    <button onClick={exportExecutions}>
+        <Download size={16} />
+        Export CSV
+    </button>
+</div>
 
         {executions.length === 0 ? (
             <p>No execution history available yet.</p>
