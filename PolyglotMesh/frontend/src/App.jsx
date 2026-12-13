@@ -10,7 +10,8 @@ import {
     RotateCcw,
     Sun,
     Moon,
-    Download
+    Download,
+    Copy
 } from 'lucide-react';
 
 const samples = {
@@ -121,7 +122,7 @@ async function run() {
                 language: language,
                 success: !data.error,
                 executionTimeMs: data.executionTimeMs ?? 0,
-                time: new Date().toLocaleTimeString()
+                time: new Date().toLocaleString()
             },
             ...previous
         ].slice(0, 10));
@@ -139,7 +140,7 @@ async function run() {
                 language: language,
                 success: false,
                 executionTimeMs: 0,
-                time: new Date().toLocaleTimeString()
+                time: new Date().toLocaleString()
             },
             ...previous
         ].slice(0, 10));
@@ -148,6 +149,21 @@ async function run() {
         setLoading(false);
     }
 }
+
+
+function copyOutput() {
+    const outputText = result?.output || result?.error || '';
+
+    if (!outputText) {
+        alert('No output available to copy!');
+        return;
+    }
+
+    navigator.clipboard.writeText(outputText)
+        .then(() => alert('Output copied successfully!'))
+        .catch(() => alert('Unable to copy output.'));
+}
+
 
 
 function exportExecutions() {
@@ -322,9 +338,27 @@ function exportExecutions() {
                     <div className="panel">
                         <div className="bar">
                             <span className="outtitle">
-                                <Terminal size={16} />
-                                Console Output
-                            </span>
+                          <Terminal size={16} />
+                             Console Output
+                            </span> 
+
+                      <div className="actions">
+                       <button
+                         className="clear"
+                          onClick={copyOutput}
+                        >
+                        <Copy size={13} />
+                         Copy Output
+                         </button>
+
+                         <button
+                          className="clear"
+                             onClick={() => setResult(null)}
+                         >
+                               <RotateCcw size={13} />
+                                 Clear
+                            </button>
+                        </div>
 
                             <button
                                 className="clear"
