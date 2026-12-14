@@ -165,6 +165,19 @@ function copyOutput() {
 }
 
 
+function clearExecutionHistory() {
+    const confirmClear = window.confirm(
+        'Are you sure you want to clear all execution history?'
+    );
+
+    if (confirmClear) {
+        setExecutions([]);
+    }
+}
+
+
+
+
 
 function exportExecutions() {
     if (executions.length === 0) {
@@ -467,15 +480,20 @@ function exportExecutions() {
 
     {/* Recent Execution History */}
     <div className="recent-analytics">
-       <div className="recent-heading">
+<div className="recent-heading">
     <h3>Recent Executions</h3>
 
-    <button onClick={exportExecutions}>
-        <Download size={16} />
-        Export CSV
-    </button>
-</div>
+    <div className="actions">
+        <button onClick={clearExecutionHistory}>
+            Clear History
+        </button>
 
+        <button onClick={exportExecutions}>
+            <Download size={16} />
+            Export CSV
+        </button>
+    </div>
+</div>
         {executions.length === 0 ? (
             <p>No execution history available yet.</p>
         ) : (

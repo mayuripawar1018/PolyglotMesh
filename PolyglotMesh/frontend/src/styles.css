@@ -973,3 +973,12 @@ footer {
 .recent-heading button:hover {
     background: #1d4ed8;
 }
+.recent-heading .actions button:first-child {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+}
+
+.recent-heading .actions button:first-child:hover {
+    background: #b91c1c;
+}
