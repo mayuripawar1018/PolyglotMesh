@@ -11,7 +11,8 @@ import {
     Sun,
     Moon,
     Download,
-    Copy
+    Copy,
+    FileDown
 } from 'lucide-react';
 
 const samples = {
@@ -163,6 +164,33 @@ function copyOutput() {
         .then(() => alert('Output copied successfully!'))
         .catch(() => alert('Unable to copy output.'));
 }
+
+
+function downloadOutput() {
+    const outputText = result?.output || result?.error || '';
+
+    if (!outputText) {
+        alert('No output available to download!');
+        return;
+    }
+
+    const blob = new Blob([outputText], {
+        type: 'text/plain;charset=utf-8'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'polyglotmesh-output.txt';
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+
 
 
 function clearExecutionHistory() {
@@ -360,17 +388,17 @@ function exportExecutions() {
                          className="clear"
                           onClick={copyOutput}
                         >
+                        
                         <Copy size={13} />
                          Copy Output
                          </button>
+                        
+                         <button className="clear" onClick={downloadOutput}>
+                          <FileDown size={13} />
+                             Download
+                              </button>
 
-                         <button
-                          className="clear"
-                             onClick={() => setResult(null)}
-                         >
-                               <RotateCcw size={13} />
-                                 Clear
-                            </button>
+                    
                         </div>
 
                             <button
