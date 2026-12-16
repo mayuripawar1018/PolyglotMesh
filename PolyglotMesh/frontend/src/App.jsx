@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 
 import {
@@ -409,6 +408,22 @@ function exportExecutions() {
                                 Clear
                             </button>
                         </div>
+
+
+<div className="status-indicator">
+    {loading ? (
+        <span className="status running">● Running...</span>
+    ) : result ? (
+        result.error ? (
+            <span className="status failed">● Failed</span>
+        ) : (
+            <span className="status success">● Success</span>
+        )
+    ) : (
+        <span className="status waiting">● Waiting</span>
+    )}
+</div>
+
 
                         <div className="console">
                             {!result ? (

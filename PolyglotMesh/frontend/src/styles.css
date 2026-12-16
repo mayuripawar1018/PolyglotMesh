@@ -996,3 +996,30 @@ footer {
     cursor: pointer;
     transition: all 0.2s ease;
 }
+
+/* Execution Status */
+.status-indicator {
+    padding: 8px 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.success {
+    color: #22c55e;
+}
+
+.status.failed {
+    color: #ef4444;
+}
+
+.status.running {
+    color: #f59e0b;
+}
+
+.status.waiting {
+    color: #94a3b8;
+}
