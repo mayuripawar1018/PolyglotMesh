@@ -458,10 +458,10 @@ function exportExecutions() {
                                         : '● Execution successful'}
                                 </span>
 
-                                <span>
-                                    <Clock3 size={13} />
-                                    {result.executionTimeMs} ms
-                                </span>
+                            <span className="execution-time-badge">
+                               <Clock3 size={13} />
+                             {result.executionTimeMs ?? 0} ms
+                             </span> 
                             </div>
                         )}
                     </div>

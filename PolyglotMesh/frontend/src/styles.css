@@ -1023,3 +1023,16 @@ footer {
 .status.waiting {
     color: #94a3b8;
 }
+
+/* Execution Time Badge */
+.execution-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 600;
+}
