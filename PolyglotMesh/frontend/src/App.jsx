@@ -371,7 +371,9 @@ function exportExecutions() {
 
                         <div className="foot">
                             <span>UTF-8</span>
-                            <span>{language} · {code.split('\n').length} lines</span>
+                           <span className="line-count-badge">
+                             {code.split('\n').length} Lines
+                            </span>
                         </div>
                     </div>
 
