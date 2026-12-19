@@ -360,22 +360,28 @@ function exportExecutions() {
                                 ))}
                             </div>
 
-                            <textarea
-                                value={code}
-                                onChange={e => setCode(e.target.value)}
-                                spellCheck="false"
-                                aria-label="Code editor"
-                                placeholder="Write your code here..."
-                            />
-                        </div>
+                           <textarea
+    value={code}
+    onChange={e => setCode(e.target.value)}
+    onKeyDown={e => {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            if (!loading) run();
+        }
+    }}
+    spellCheck="false"
+    aria-label="Code editor"
+    placeholder="Write your code here..."
+/>
 
-                        <div className="foot">
-                            <span>UTF-8</span>
-                           <span className="line-count-badge">
-                             {code.split('\n').length} Lines
-                            </span>
-                        </div>
-                    </div>
+                                             <div className="foot">
+                                      <span>UTF-8</span>
+                                      <span className="line-count-badge">
+                                         {code.split('\n').length} Lines
+                                         </span>
+                                        </div>
+                                        </div>
+                                       </div>
 
                     <div className="panel">
                         <div className="bar">
