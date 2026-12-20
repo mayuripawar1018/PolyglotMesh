@@ -320,17 +320,23 @@ function exportExecutions() {
                                 {language === 'javascript' ? 'main.js' : language === 'python' ? 'main.py' : 'Main.java'}
                             </span>
 
-                            <div className="language-info">
-    <span className="language-count">
-        {supportedLanguages.length} Languages Available
-    </span>
+                           <div className="language-info">
+                            <span className="language-count">
+                            {supportedLanguages.length} Languages Available
+                             </span>
 
-    <span className="selected-language">
-        Selected: {
-            supportedLanguages.find(lang => lang.id === language)?.name
-        }
-    </span>
-</div>
+                            <span className="selected-language">
+                             Selected: {
+                            supportedLanguages.find(lang => lang.id === language)?.name
+                             }  
+                             </span>
+
+                                    {code !== samples[language] && (
+                                   <span className="modified-indicator">
+                                           ● Modified
+                                    </span>
+                                     )}
+                                    </div>
 
                             <div className="actions">
                                 <select
