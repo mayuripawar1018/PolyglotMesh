@@ -46,6 +46,7 @@ export default function App() {
     const [code, setCode] = useState(samples.javascript);
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [backendStatus, setBackendStatus] = useState('Checking...');
 
 // Execution Analytics
 const [executions, setExecutions] = useState([]);
@@ -65,6 +66,11 @@ const [executions, setExecutions] = useState([]);
     useEffect(() => {
         localStorage.setItem('polyglotmesh-theme', theme);
     }, [theme]);
+
+    useEffect(() => {
+    checkBackend();
+}, []);
+
 
 // Calculate Execution Analytics
 const totalExecutions = executions.length;
@@ -99,7 +105,21 @@ const javaCount = executions.filter(
         setResult(null);
     }
 
-   
+   async function checkBackend() {
+    try {
+        const response = await fetch('/api/health');
+
+        if (!response.ok) {
+            throw new Error('Backend unavailable');
+        }
+
+        setBackendStatus('Connected');
+    } catch (error) {
+        setBackendStatus('Disconnected');
+    }
+}
+
+
 async function run() {
     setLoading(true);
     setResult(null);
@@ -262,10 +282,11 @@ function exportExecutions() {
                 </div>
 
                 <div className="header-right">
-                    <div className="ready">
-                        <i /> Runtime ready
-                        <span>GraalVM Polyglot</span>
-                    </div>
+                   <div className="ready">
+                     <i />
+                    Backend: {backendStatus}
+                       <span>GraalVM Polyglot</span>
+                     </div>
 
                     <button
                         className="theme-toggle"
