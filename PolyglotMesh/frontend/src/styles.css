@@ -1054,3 +1054,8 @@ footer {
     border-radius: 5px;
     background: rgba(245, 158, 11, 0.12);
 }
+
+.recent-heading button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
