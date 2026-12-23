@@ -752,6 +752,8 @@ footer {
 
 .analytics-card:hover {
     transform: translateY(-4px);
+    border-color: #7665fa;
+    box-shadow: 0 8px 20px rgba(118, 101, 250, 0.15);
 }
 
 .analytics-card span {
@@ -1058,4 +1060,9 @@ footer {
 .recent-heading button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+}
+
+.shell[data-theme="light"] .analytics-card:hover {
+    border-color: #7665fa;
+    box-shadow: 0 8px 20px rgba(118, 101, 250, 0.12);
 }
